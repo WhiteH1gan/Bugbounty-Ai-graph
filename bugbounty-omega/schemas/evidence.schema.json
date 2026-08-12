@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bugbounty-omega.dev/schemas/evidence.schema.json",
+  "title": "Evidence",
+  "description": "Graded evidence attached to a hypothesis or finding.",
+  "type": "object",
+  "required": ["id", "level", "kind"],
+  "properties": {
+    "id": { "type": "string" },
+    "level": { "enum": ["E0", "E1", "E2", "E3", "E4", "E5"] },
+    "kind": {
+      "enum": [
+        "metadata",
+        "static_indicator",
+        "behavioral_signal",
+        "reproduction",
+        "impact",
+        "contradiction",
+        "unknown"
+      ]
+    },
+    "detail": { "type": "object" },
+    "provenance": { "type": "string" }
+  }
+}

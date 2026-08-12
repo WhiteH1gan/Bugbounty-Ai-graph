@@ -1,0 +1,62 @@
+- id: r-dom-xss
+  family: xss
+  primitive: injection
+  when:
+    flow.sink.class: dom
+    flow.sink.api: "innerHTML|document.write|outerHTML|insertAdjacentHTML"
+    flow.source.controllability: high
+    flow.context.type: "attribute|html|javascript"
+  promote:
+    status: hypothesized
+    evidence_level: E2
+  unknowns:
+    - framework_transformation
+
+- id: r-sqli
+  family: injection
+  primitive: injection
+  when:
+    flow.sink.class: sql
+    flow.sink.api: "execute|query|rawQuery|SqlQuery"
+    flow.source.controllability: high
+  promote:
+    status: hypothesized
+    evidence_level: E2
+
+- id: r-ssrf
+  family: ssrf
+  primitive: ssrf
+  when:
+    flow.sink.class: http_client
+    flow.sink.api: "fetch*|urllib*|requests*|java.net.URL*|HttpURLConnection*"
+    flow.source.controllability: high
+  promote:
+    status: hypothesized
+    evidence_level: E2
+  unknowns:
+    - outbound_egress_restricted
+
+- id: r-idor
+  family: idor
+  primitive: idor
+  when:
+    flow.source.type: "query|path"
+    flow.source.controllability: high
+    flow.context.type: authorization
+    flow.security.authorization: "none|weak"
+  promote:
+    status: hypothesized
+    evidence_level: E2
+
+- id: r-prompt-injection
+  family: ai_execution
+  primitive: prompt_injection
+  when:
+    flow.context.type: llm
+    flow.sink.class: mcp
+    flow.source.controllability: high
+  promote:
+    status: hypothesized
+    evidence_level: E2
+  unknowns:
+    - tool_authorization

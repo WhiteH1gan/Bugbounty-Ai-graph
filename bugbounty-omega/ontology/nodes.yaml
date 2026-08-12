@@ -1,0 +1,95 @@
+version: 1.0
+description: BUGBOUNTY-Omega ontology node types, grouped by plane.
+
+planes:
+  knowledge:
+    description: What is known.
+    node_types:
+      taxonomy_node:
+        description: internal ontology node; carries cwe/owasp/capec/cve mappings
+        attributes: [id, family, description]
+      primitive:
+        description: attack primitive (injection, ssrf, idor, race, ...)
+        attributes: [id, family, preconditions]
+      capability:
+        description: action an actor can perform on a resource
+        attributes: [id, action, resource, authorization]
+      cwe:
+        attributes: [id, name, abstraction]
+      owasp:
+        attributes: [id, name, year]
+      capec:
+        attributes: [id, name]
+      cve_example:
+        attributes: [id, summary]
+      technique:
+        attributes: [id, source]
+      tool:
+        attributes: [id, purpose]
+      mcp_interface:
+        attributes: [id, protocol]
+      nhia:
+        description: non-human identity
+        attributes: [id, type, lifetime]
+
+  observation:
+    description: What was observed.
+    node_types:
+      observation:
+        attributes: [id, kind, detail, provenance]
+      request:
+        attributes: [id, method, url, headers, body]
+      response:
+        attributes: [id, status, headers, body]
+      event:
+        attributes: [id, name, timestamp, entity]
+      behavior_signal:
+        attributes: [id, kind, value]
+      data_flow:
+        attributes: [id, source, sink, context]
+      source:
+        attributes: [id, type, controllability]
+      transformation:
+        attributes: [id, kind]
+      parser:
+        attributes: [id, type]
+      context:
+        attributes: [id, type]
+      sink:
+        attributes: [id, class, api]
+
+  state:
+    description: What is true about the target.
+    node_types:
+      asset:
+        attributes: [id, kind, address, tech_stack]
+      endpoint:
+        attributes: [id, path, method, auth]
+      component:
+        attributes: [id, role, version]
+      resource:
+        attributes: [id, sensitivity]
+      service:
+        attributes: [id, protocol, internal]
+      identity:
+        attributes: [id, human, nhia]
+      data_object:
+        attributes: [id, type, sensitivity]
+      state:
+        attributes: [id, name, stage]
+      trust_boundary:
+        attributes: [id, from, to, auth_required]
+
+  attack:
+    description: What could connect to what.
+    node_types:
+      hypothesis:
+        attributes: [id, class, primitive, status]
+      evidence:
+        attributes: [id, level, kind]
+      capability_chain:
+        attributes: [id, steps, resulting_capability]
+      impact:
+        attributes: [id, kind, severity]
+      finding:
+        attributes: [id, status]

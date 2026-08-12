@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bugbounty-omega.dev/schemas/attack_graph.schema.json",
+  "title": "AttackGraph",
+  "description": "Capability chains over the attack graph. Chain valid iff Reachable AND Compatible AND Authorized-Scope AND Evidence-Sufficient.",
+  "type": "object",
+  "required": ["nodes", "chains"],
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "id"],
+        "properties": {
+          "kind": { "enum": ["hypothesis", "capability", "impact", "primitive"] },
+          "id": { "type": "string" },
+          "props": { "type": "object" }
+        }
+      }
+    },
+    "chains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["steps", "resulting_capability", "valid"],
+        "properties": {
+          "steps": { "type": "array", "items": { "type": "string" } },
+          "resulting_capability": { "type": "string" },
+          "valid": {
+            "type": "object",
+            "properties": {
+              "reachable": { "type": "boolean" },
+              "compatible": { "type": "boolean" },
+              "authorized_scope": { "type": "boolean" },
+              "evidence_sufficient": { "type": "boolean" },
+              "value": { "type": "boolean" }
+            }
+          },
+          "impact": { "type": "string" }
+        }
+      }
+    }
+  }
+}

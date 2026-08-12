@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bugbounty-omega.dev/schemas/capability.schema.json",
+  "title": "Capability",
+  "description": "A node in the capability graph: what an actor can do to a resource.",
+  "type": "object",
+  "required": ["id", "action", "resource"],
+  "properties": {
+    "id": { "type": "string" },
+    "action": {
+      "enum": ["read", "write", "execute", "reconfigure", "exfiltrate", "delegate", "impersonate", "other"]
+    },
+    "resource": { "type": "string" },
+    "conditions": { "type": "array", "items": { "type": "string" } },
+    "granted_by": { "type": "string" },
+    "authorization": { "enum": ["none", "weak", "moderate", "strong", "unknown"] },
+    "sensitivity": { "enum": ["public", "internal", "sensitive", "critical", "unknown"] }
+  }
+}

@@ -1,0 +1,33 @@
+version: 1.0
+description: Hypothesis status machine.
+
+statuses:
+  - unknown
+  - hypothesized
+  - supported
+  - verified
+  - reported
+  - disproven
+
+transitions:
+  unknown: [hypothesized, disproven]
+  hypothesized: [supported, disproven]
+  supported: [verified, disproven]
+  verified: [reported]
+  reported: []
+  disproven: []
+
+promotion_rules:
+  unknown_to_hypothesized:
+    min_evidence_level: E2
+    min_supporting: 1
+  hypothesized_to_supported:
+    min_evidence_level: E3
+    min_supporting: 2
+  supported_to_verified:
+    min_evidence_level: E4
+    reproduction_required: true
+  verified_to_reported:
+    impact_assessed: true
+  any_to_disproven:
+    contradicting_evidence_required: true

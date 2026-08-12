@@ -1,0 +1,47 @@
+version: 1.0
+description: Data-flow state machine. An unexpected transition is a vulnerability ingredient.
+
+states:
+  S0: { name: untrusted, description: input under attacker control }
+  S1: { name: accepted, description: input accepted by the application }
+  S2: { name: parsed, description: input parsed by a parser }
+  S3: { name: normalized, description: canonicalized / normalized }
+  S4: { name: transformed, description: decoded / transformed / re-encoded }
+  S5: { name: interpreted, description: executed or interpreted in a context }
+  S6: { name: cross_boundary, description: crosses a trust boundary }
+  S7: { name: privileged, description: operates with elevated privilege }
+  S8: { name: observable_impact, description: security-relevant effect observable }
+
+allowed_transitions:
+  S0: [S1]
+  S1: [S2]
+  S2: [S3, S4, S5]
+  S3: [S4, S5]
+  S4: [S5]
+  S5: [S6, S8]
+  S6: [S8]
+  S7: [S8]
+  S8: []
+
+unexpected_transitions:
+  - from: S0
+    to: S5
+    label: direct_interpretation_of_untrusted
+    reason: untrusted input reaches interpretation without validation stages
+    context: { sink_class: [dom, sql, os_command, template, deserializer] }
+  - from: S1
+    to: S5
+    label: unvalidated_interpretation
+    reason: accepted input interpreted without parsing or normalization
+  - from: S5
+    to: S7
+    label: privilege_escalation_without_authorization
+    reason: interpreted input operates privileged without authorization check
+  - from: S6
+    to: S7
+    label: boundary_crossing_without_authorization
+    reason: boundary crossed but no authorization gate observed
+  - from: S7
+    to: S8
+    label: privileged_impact
+    reason: privileged state produces observable impact

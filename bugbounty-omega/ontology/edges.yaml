@@ -1,0 +1,103 @@
+version: 1.0
+description: BUGBOUNTY-Omega ontology edge types. source/target restrict node types; "any" allows all.
+
+edge_types:
+  maps_to:
+    plane: knowledge
+    source: [taxonomy_node]
+    target: [cwe, owasp, capec, cve_example]
+    semantics: internal node maps to an external taxonomy entry
+  example_of:
+    plane: knowledge
+    source: [cve_example]
+    target: [taxonomy_node]
+    semantics: real-world exemplar illustrates an internal node
+  is_a:
+    plane: knowledge
+    source: any
+    target: any
+    semantics: subtype relationship
+  related_to:
+    plane: knowledge
+    source: any
+    target: any
+    semantics: generic semantic link
+  requires:
+    plane: knowledge
+    source: [primitive, hypothesis]
+    target: [capability, mcp_interface, nhia]
+    semantics: execution prerequisite
+  enables:
+    plane: knowledge
+    source: [capability]
+    target: [capability]
+    semantics: capability makes another reachable
+  grants:
+    plane: knowledge
+    source: [endpoint, component, identity, nhia]
+    target: [capability]
+    semantics: entity grants a capability over a resource
+  can_reach:
+    plane: knowledge
+    source: [component, service, mcp_interface]
+    target: [service, resource]
+    semantics: component can reach an internal service/resource
+  composes_with:
+    plane: attack
+    source: [primitive, hypothesis]
+    target: [primitive, hypothesis]
+    semantics: "P1 (circle-plus) P2 valid composition; conditions checked at runtime"
+    conditions:
+      - field: context
+        operator: equal
+        value: attacker_controlled_flow
+  tool_call:
+    plane: attack
+    source: [hypothesis]
+    target: [mcp_interface]
+    semantics: hypothesis path reaches an MCP interface (AI execution context)
+  exploits:
+    plane: attack
+    source: [hypothesis]
+    target: [taxonomy_node]
+    semantics: hypothesis exploits a weakness family
+  leads_to:
+    plane: attack
+    source: [hypothesis, capability_chain]
+    target: [hypothesis, capability_chain]
+    semantics: one chain step leads to the next
+  grants_capability:
+    plane: attack
+    source: [capability_chain]
+    target: [capability]
+    semantics: a realized chain grants a capability
+  reaches_impact:
+    plane: attack
+    source: [capability_chain]
+    target: [impact]
+    semantics: chain reaches a security impact
+  transitions_to:
+    plane: state
+    source: [state]
+    target: [state]
+    semantics: state machine transition, allowed or unexpected
+  crosses_boundary:
+    plane: state
+    source: [state]
+    target: [trust_boundary]
+    semantics: data crosses a trust boundary
+  has_state:
+    plane: state
+    source: [asset, endpoint, component, identity, data_object]
+    target: [state]
+    semantics: entity is in a given state
+  observed:
+    plane: observation
+    source: [request, response, event, behavior_signal]
+    target: [observation]
+    semantics: artifact was observed
+  flows_to:
+    plane: observation
+    source: [source]
+    target: [sink]
+    semantics: data flows from source to sink
